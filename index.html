@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plate & Place</title>
+    <link rel="stylesheet" href="./style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script type="text/javascript"
+    src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+    </script>
+    <script type="text/javascript">
+    (function(){
+      emailjs.init({
+        publicKey: "12WvmbB5orLJSPNPd",
+      });
+    })();
+    </script>
+</head>
+<body>
+
+
+ <nav class="navbar navbar-expand-lg nav-style fixed-top">
+  <div class="container-fluid">
+    <a class="navbar-icon">Plate & Place</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav ms-auto">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="#restaurant">Restaurants & Menus</a>
+        <a class="nav-link" href="./reservation&reviews.html">Make A Reservation</a>
+        <a class="nav-link" href="aboutus.html">About Us</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+
+<div id="carouselExampleAutoplaying" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="https://content.jdmagicbox.com/comp/thrissur/a2/9999px487.x487.221222135625.g7a2/catalogue/united-coconut-by-chef-pillai-puzhakkal-thrissur-kerala-restaurants-8n7jggp7qv.jpg" class="d-block w-100" alt="...">
+    </div>
+    <div class="carousel-item">
+      <img src="https://img1.wsimg.com/isteam/ip/e09b1766-c8d0-4584-b011-9e8b3e5f7c46/0F1A1447.jpg/:/rs=w:2560,h:2291" class="d-block w-100" alt="KERALA-CAFE">
+    </div>
+    <div class="carousel-item">
+      <img src="https://content.jdmagicbox.com/v2/comp/ernakulam/r5/0484px484.x484.240213162419.w1r5/catalogue/paragon-restaurant-karukutty-ernakulam-indian-restaurants-wl9b83605u.jpg" class="d-block w-100" alt="...">
+    </div>
+    <div class="carousel-item">
+      <img src="https://bektash.in/img/slider/slide1-1.jpg" class="d-block w-100" alt="...">
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+  
+    <section class="restaurant-section" id="restaurant">
+      <div class="container">
+        <h1>Our Partner Restaurants</h1>
+        <p style="color:#ccc; max-width:900px; margin:12px auto 30px;">A curated list of partner restaurants and a short description</p>
+
+        <div class="restaurant-grid">
+
+          <a href="./paragon.html">
+          <article class="restaurant-card">
+            <img src="https://paragonrestaurant.in/wp-content/uploads/2022/10/Chicken-Biriyani.webp" alt="Paragon">
+            <h2>Paragon</h2>
+            <p>Classic coastal recipes served with care — Paragon is celebrated for its seafood and traditional Kerala flavours.</p>
+          </article>
+          </a>
+
+          <a href="./unitedcoconut.html">
+          <article class="restaurant-card">
+            <img src="https://unitedcoconutbychefpillai.com/wp-content/uploads/2025/04/promo-box-1-768x637.jpg" alt="United Coconut">
+            <h2>United Coconut</h2>
+            <p>A contemporary menu where coconut takes center stage — playful, bold and rooted in Kerala terroir.</p>
+          </article>
+          </a>
+
+          <a href="./bektash.html">
+          <article class="restaurant-card">
+            <img src="https://bektash.in/img/gallery/3.jpg" alt="Bektash">
+            <h2>Bektash</h2>
+            <p>Comfort food with a modern twist — Bektash focuses on grilled specialties and hearty platters.</p>
+          </article>
+          </a>
+
+          <a href="./keralacafe.html">
+          <article class="restaurant-card">
+            <img src="https://img1.wsimg.com/isteam/ip/e09b1766-c8d0-4584-b011-9e8b3e5f7c46/ITM0000092.jpg" alt="Kerala Cafe">
+            <h2>Kerala Cafe</h2>
+            <p>Traditional home-style dishes and a warm atmosphere — favourites include appam, sadhya and seafood specialties.</p>
+          </article>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-about">
+      <h2>Plate & Place</h2>
+      <p>Discover and reserve tables at the finest restaurants. At Plate & Place, dining is more than food — it’s an experience.</p>
+    </div>
+    <div class="footer-links">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="./index.html">Home</a></li>
+        <li><a href="#restaurant">Restaurants</a></li>
+        <li><a href="./aboutus.html">About Us</a></li>
+        <li><a href="./reservation&reviews.html">Reservation</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact">
+      <h3>Contact Us</h3>
+      <p>Email: info@plateandplace.com</p>
+      <p>Phone: +91 77365 70742</p>
+      <p>Location: Calicut, Kerala</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Plate & Place. All Rights Reserved.</p>
+  </div>
+</footer>
+
+
+
+</body>
+</html>

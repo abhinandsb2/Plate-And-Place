@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>reservation&reviews</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script>
+      (function(){
+        try {
+          if (typeof emailjs !== 'undefined' && emailjs.init) {
+            emailjs.init('12WvmbB5orLJSPNPd');
+            console.log('EmailJS initialized with public key');
+          } else {
+            console.warn('EmailJS SDK not found. Email sends will fail until the SDK loads.');
+          }
+        } catch (ex) {
+          console.error('Error initializing EmailJS:', ex);
+        }
+
+        
+        window.sendEmail = function (e) {
+          try {
+            if (e && e.preventDefault) e.preventDefault();
+            var form = document.getElementById('contactForm');
+            if (!form) { console.error('contactForm not found'); return; }
+            if (typeof emailjs === 'undefined') { console.error('emailjs is undefined'); return; }
+
+            var statusEl = document.getElementById('status');
+            statusEl.className = '';
+            statusEl.textContent = 'Sending...';
+
+            console.log('Sending form via EmailJS. service=service_gbdphxn, template=template_mf80wk2');
+            emailjs.sendForm('service_gbdphxn', 'template_mf80wk2', form, '12WvmbB5orLJSPNPd')
+              .then(function (resp) {
+                console.log('EmailJS send success', resp);
+                statusEl.className = 'status-success';
+                statusEl.textContent = 'Message sent successfully!';
+                form.reset();
+              })
+              .catch(function (err) {
+                console.error('EmailJS send error', err);
+                statusEl.className = 'status-error';
+                var msg = (err && (err.text || err.message || err.statusText)) || JSON.stringify(err);
+                statusEl.textContent = 'Failed to send message: ' + msg;
+              });
+          } catch (ex) {
+            console.error('Unexpected error in sendEmail:', ex);
+            var statusEl = document.getElementById('status');
+            if (statusEl) {
+              statusEl.className = 'status-error';
+              statusEl.textContent = 'Unexpected error: ' + (ex && ex.message || ex);
+            }
+          }
+        };
+      })();
+    </script>
+</head>
+<body>
+
+
+<div class="container2" id="reservation">
+    <header>
+      <h1>Plate &amp; Place</h1>
+      <p>Reservations &amp; Private Dining — Get in touch</p>
+    </header>
+
+  <form id="contactForm" action="" class="contactForm" novalidate>
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" placeholder="Full Name" class="forminput" required>
+      <span class="error" id="nameerror"></span>
+
+      <label for="phone">Phone</label>
+      <input type="tel" id="phone" name="phone" placeholder="Phone Number" class="forminput" required>
+      <span class="error" id="phoneerror"></span>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="you@example.com" class="forminput" required>
+      <span class="error" id="emailerror"></span>
+
+      <label for="restaurant">Choose a restaurant location</label>
+      <select id="restaurant" name="restaurant" required >
+        <option value="">Select a location</option>
+        <option value="Paragon Restaurant">Paragon Restaurant</option>
+        <option value="United Coconut">United Coconut</option>
+        <option value="Bektash">Bektash</option>
+        <option value="Kerala Cafe">Kerala Cafe</option>
+      </select>
+
+      <label for="party">No. of Guests</label>
+      <select id="party" name="party" required>
+        <option value="">Select</option>
+        <option>1</option>
+        <option>2</option>
+        <option>3</option>
+        <option>4</option>
+        <option>5</option>
+        <option>6+</option>
+      </select>
+
+      <div id="bt">
+      <button type="submit">Send Request</button>
+      </div>
+      <div id="status" role="status" aria-live="polite" style="margin-top:8px;color:#fff"></div>
+    </form>
+
+    <div class="contact-info">
+      <h3>Contact Info</h3>
+      <p><strong>Address:</strong> Calicut, Kerala</p>
+      <p><strong>Phone:</strong> +91 22 1234 5678</p>
+      <p><strong>Email:</strong> reservations@plateandplace.com</p>
+      <p><strong>Hours:</strong> Mon–Sun: 8:30 AM — 11:00 PM</p>
+    </div>
+
+
+
+    <script>
+      (function () {
+        const form = document.getElementById('contactForm');
+        if (!form) return;
+
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+
+          
+          const nameError = document.getElementById('nameerror');
+          const emailError = document.getElementById('emailerror');
+          const phoneError = document.getElementById('phoneerror');
+          nameError.textContent = '';
+          emailError.textContent = '';
+          phoneError.textContent = '';
+
+          const name = document.getElementById('name').value.trim();
+          const email = document.getElementById('email').value.trim();
+          const phone = document.getElementById('phone').value.trim();
+
+          let isValid = true;
+          if (!name) { nameError.textContent = 'Full name is required'; isValid = false; }
+          const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!email) { emailError.textContent = 'Email is required'; isValid = false; }
+          else if (!emailPattern.test(email)) { emailError.textContent = 'Invalid email format'; isValid = false; }
+          if (!phone) { phoneError.textContent = 'Phone is required'; isValid = false; }
+
+          if (!isValid) {
+            
+            const statusEl = document.getElementById('status');
+            statusEl.className = 'status-error';
+            statusEl.textContent = 'Please correct the highlighted errors.';
+            const firstError = document.querySelector('.error:not(:empty)');
+            if (firstError) {
+              const fieldId = firstError.id.replace('error','');
+              const field = document.getElementById(fieldId);
+              if (field) field.focus();
+            }
+            return;
+          }
+
+          
+          if (typeof window.sendEmail === 'function') {
+            window.sendEmail(event);
+            return;
+          }
+
+          
+          if (typeof emailjs !== 'undefined') {
+            emailjs.sendForm('service_gbdphxn', 'template_mf80wk2', form, '12WvmbB5orLJSPNPd')
+              .then(function () {
+                  const s = document.getElementById('status');
+                  s.className = 'status-success';
+                  s.textContent = 'Message sent successfully!';
+                  form.reset();
+                }, function (error) {
+                  const s = document.getElementById('status');
+                  s.className = 'status-error';
+                  s.textContent = 'Failed to send message: ' + (error.text || error);
+                });
+            return;
+          }
+
+          
+          form.submit();
+        });
+      })();
+    </script>
+
+  </div>
+
+
+  <section class="rating-section">
+    <h1>Rate Your Experience</h1>
+    <p>We value your feedback! Please rate the restaurant and your booking experience.</p>
+
+    <form class="rating-form" id="ratingForm">
+      <div class="rating-group">
+        <label>Restaurant Rating:</label>
+        <div class="stars">
+          <input type="radio" name="restaurant" id="r5" value="5"><label for="r5">★</label>
+          <input type="radio" name="restaurant" id="r4" value="4"><label for="r4">★</label>
+          <input type="radio" name="restaurant" id="r3" value="3"><label for="r3">★</label>
+          <input type="radio" name="restaurant" id="r2" value="2"><label for="r2">★</label>
+          <input type="radio" name="restaurant" id="r1" value="1"><label for="r1">★</label>
+        </div>
+      </div>
+
+      <div class="rating-group">
+        <label>Booking Experience:</label>
+        <div class="stars">
+          <input type="radio" name="booking" id="b5" value="5"><label for="b5">★</label>
+          <input type="radio" name="booking" id="b4" value="4"><label for="b4">★</label>
+          <input type="radio" name="booking" id="b3" value="3"><label for="b3">★</label>
+          <input type="radio" name="booking" id="b2" value="2"><label for="b2">★</label>
+          <input type="radio" name="booking" id="b1" value="1"><label for="b1">★</label>
+        </div>
+      </div>
+
+      <div class="feedback-box">
+        <label for="feedback">Additional Comments:</label>
+        <textarea id="feedback" placeholder="Share your experience..."></textarea>
+      </div>
+
+      <button type="submit" class="btn">Submit Rating</button>
+    </form>
+  </section>
+
+
+  <section class="reviews-section">
+    <h2>Customer Reviews</h2>
+    <div id="reviewsList"></div>
+  </section>
+
+  <script>
+    const form = document.getElementById('ratingForm');
+    const reviewsList = document.getElementById('reviewsList');
+
+    
+    document.addEventListener('DOMContentLoaded', () => {
+      const savedReviews = JSON.parse(localStorage.getItem('reviews')) || [];
+      savedReviews.forEach(addReviewToPage);
+    });
+
+    
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const restaurantRating = form.restaurant.value;
+      const bookingRating = form.booking.value;
+      const feedback = document.getElementById('feedback').value.trim();
+
+      if (!restaurantRating || !bookingRating) {
+        alert('Please provide both ratings!');
+        return;
+      }
+
+      const review = {
+        restaurantRating,
+        bookingRating,
+        feedback,
+        date: new Date().toLocaleDateString()
+      };
+
+      
+      const savedReviews = JSON.parse(localStorage.getItem('reviews')) || [];
+      savedReviews.push(review);
+      localStorage.setItem('reviews', JSON.stringify(savedReviews));
+
+      
+      addReviewToPage(review);
+
+
+      form.reset();
+      alert('Thank you for your feedback!');
+    });
+
+    
+    function addReviewToPage(review) {
+      const card = document.createElement('div');
+      card.classList.add('review-card');
+
+      card.innerHTML = `
+        <div class="review-stars">⭐ Restaurant: ${review.restaurantRating}/5 | ⭐ Booking: ${review.bookingRating}/5</div>
+        <div class="review-date">Date: ${review.date}</div>
+        <div class="review-comment">${review.feedback || '<i>No comment provided.</i>'}</div>
+      `;
+
+      reviewsList.prepend(card);
+    }
+  </script>
+
+    
+</body>
+</html>
+    
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-about">
+        <h2>Plate & Place</h2>
+        <p>Discover and reserve tables at the finest restaurants. At Plate & Place, dining is more than food — it’s an experience.</p>
+      </div>
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="restaurant&menus.html">Restaurants</a></li>
+          <li><a href="aboutus.html">About Us</a></li>
+          <li><a href="reservation.html">Reservation</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h3>Contact Us</h3>
+        <p>Email: info@plateandplace.com</p>
+        <p>Phone: +91 77365 70742</p>
+        <p>Location: Calicut, Kerala</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Plate & Place. All Rights Reserved.</p>
+    </div>
+  </footer>
